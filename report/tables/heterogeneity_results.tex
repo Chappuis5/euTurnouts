@@ -1,0 +1,16 @@
+\begin{table}
+\caption{Non-linearity robustness with GDP quadratic term.}
+\label{tab:heterogeneity}
+\begin{tabular}{lrrrr}
+\toprule
+term & coef & std\_err\_region\_cluster & p\_value\_region\_cluster & r\_squared \\
+\midrule
+gdp\_pc\_pps & 0.511 & 0.209 & 0.015 & 0.996 \\
+I(gdp\_pc\_pps ** 2) & -0.002 & 0.001 & 0.003 & 0.996 \\
+unemp\_rate & 0.226 & 0.204 & 0.269 & 0.996 \\
+tertiary\_share & 0.223 & 0.180 & 0.215 & 0.996 \\
+pop\_density & 0.013 & 0.005 & 0.016 & 0.996 \\
+share\_65plus & 0.161 & 0.648 & 0.804 & 0.996 \\
+\bottomrule
+\end{tabular}
+\end{table}

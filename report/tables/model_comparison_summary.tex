@@ -1,0 +1,13 @@
+\begin{table}
+\caption{Model fit summary.}
+\label{tab:model_summary}
+\begin{tabular}{llrrrrrl}
+\toprule
+model & formula & n\_obs & r\_squared & adj\_r\_squared & aic & bic & two\_way\_cluster\_status \\
+\midrule
+Model A & turnout \textasciitilde \space unemp\_rate + gdp\_pc\_pps + tertiary\_share + pop\_density + share\_65plus + C(region\_id) + C(election\_year) & 72 & 0.959 & 0.937 & 442.674 & 501.867 & not\_attempted \\
+Model B & turnout \textasciitilde \space unemp\_rate + gdp\_pc\_pps + tertiary\_share + pop\_density + share\_65plus + C(region\_id) + C(country\_election) & 72 & 0.995 & 0.991 & 302.193 & 368.216 & available \\
+Model C & turnout \textasciitilde \space z\_unemp\_rate + z\_gdp\_pc\_pps + z\_tertiary\_share + z\_pop\_density + z\_share\_65plus + C(region\_id) + C(country\_election) & 72 & 0.995 & 0.991 & 302.193 & 368.216 & available \\
+\bottomrule
+\end{tabular}
+\end{table}

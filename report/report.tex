@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{longtable}
+\onehalfspacing
+
+\title{Local Socio-economic Conditions and Turnout in European Parliament Elections\\\large Italy--Poland Constituency Panel (2004--2019)}
+\author{Reproducible pipeline-generated report}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Problematic}
+This report studies the following question: \emph{How do local socio-economic conditions relate to turnout in European Parliament (EP) elections across regions and over time?}
+
+The analysis uses EP constituencies for Italy and Poland observed at election years 2004, 2009, 2014, and 2019. Because EP constituency turnout is not published in a harmonized NUTS panel for all EU countries, the project uses the EUI constituency-level EP election repository and links constituencies to Eurostat regional indicators. The goal is conditional association, not causal identification.
+
+\section{Data}
+\subsection{Sources and scope}
+Turnout data are from the European Governance and Politics Programme at the European University Institute, which compiles official national results at constituency level \cite{eui_ep_constituency}. Socio-economic covariates are from Eurostat regional datasets \cite{eurostat_api}.
+
+\begin{table}[H]
+\centering
+\caption{Datasets used in the pipeline}
+\begin{tabular}{p{3.2cm}p{2.6cm}p{2.8cm}p{5.4cm}}
+\toprule
+Variable & Provider & Dataset code / file & Link \\
+\midrule
+EP turnout (constituency) & EUI EGPP & \texttt{turnout\_ep\_subnational.csv} & \url{https://europeangovernanceandpolitics.eui.eu/project/ep-election-results-at-constituency-level/} \\
+Unemployment rate & Eurostat & \texttt{lfst\_r\_lfu3rt} & \url{https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfst_r_lfu3rt} \\
+GDP per capita (PPS) & Eurostat & \texttt{nama\_10r\_2gdp} & \url{https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10r_2gdp} \\
+Tertiary attainment & Eurostat & \texttt{edat\_lfse\_04} & \url{https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/edat_lfse_04} \\
+Population density & Eurostat & \texttt{demo\_r\_d3dens} & \url{https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_r_d3dens} \\
+Age structure (65+) & Eurostat & \texttt{demo\_r\_pjanaggr3} & \url{https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_r_pjanaggr3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Harmonization}
+For each election year $t$, covariates use pre-election year $t-1$. Constituencies are mapped to NUTS2 component regions; covariates are population-weighted averages over mapped components. When historical NUTS vintages are not directly available for a component code, the pipeline applies a deterministic fallback hierarchy (target code, configured fallback, parent geography, country aggregate), then records resulting missingness in QA tables.
+
+\section{Methodology}
+Baseline panel models are:
+\begin{align}
+\text{(A)}\quad \text{Turnout}_{r,t} &= \beta' X_{r,t-1} + \alpha_r + \delta_t + \varepsilon_{r,t} \\
+\text{(B)}\quad \text{Turnout}_{r,t} &= \beta' X_{r,t-1} + \alpha_r + \gamma_{c\times t} + \varepsilon_{r,t}
+\end{align}
+where $r$ indexes constituency-region units and $t$ election years. Standard errors are clustered by region; two-way clustering (region and country) is reported when feasible.
+
+Model (C) repeats (B) with standardized covariates (z-scores) for magnitude comparison.
+
+Cross-sectional robustness runs, for each election year:
+\[
+\text{Turnout}_{r,t} = \beta_t' X_{r,t-1} + \theta_c + u_{r,t}.
+\]
+A non-linearity specification adds a quadratic GDP term.
+
+\section{Results}
+\subsection{Main panel estimates}
+\input{tables/panel_fe_results.tex}
+
+\input{tables/model_comparison_summary.tex}
+
+\subsection{Robustness}
+\input{tables/cross_section_results.tex}
+
+\input{tables/heterogeneity_results.tex}
+
+\subsection{Figures}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/turnout_distribution_by_year.png}
+\caption{Turnout distribution by election year.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/trend_turnout_by_country.png}
+\caption{Average turnout trends by country.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/coefficient_plot_model_bc.png}
+\caption{Model B and C coefficient comparison with 95\% confidence intervals.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/partial_relationship_unemployment.png}
+\caption{Binned partial relationship between unemployment and turnout.}
+\end{figure}
+
+\section{Limitations and Conclusion}
+The project delivers an end-to-end reproducible observational analysis. Main caveats are: (i) constituency boundaries are not identical to administrative NUTS units, so covariates are mapped aggregates; (ii) historical regional codes require fallback for selected cells; and (iii) results are conditional associations and should not be interpreted causally.
+
+Within these limits, the estimates provide a transparent empirical benchmark linking local labor-market and structural socio-economic context to EP turnout variation across places and election cycles.
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

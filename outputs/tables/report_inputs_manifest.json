@@ -1,0 +1,25 @@
+{
+  "generated_at_utc": "2026-02-08T16:18:33+00:00",
+  "git_hash": "19026ff",
+  "embedded_tables": [
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/tables/data_quality_summary.csv",
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/tables/missingness_by_variable_election_year.csv",
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/tables/coverage_by_country_year.csv",
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/tables/panel_fe_results.csv",
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/tables/model_comparison_summary.csv",
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/tables/cross_section_results_by_year.csv",
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/tables/heterogeneity_results.csv"
+  ],
+  "embedded_figures": [
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/figures/missingness_heatmap.png",
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/figures/turnout_distribution_by_year.png",
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/figures/turnout_vs_key_covariates_scatter.png",
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/figures/trend_turnout_by_country.png",
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/figures/coefficient_plot_model_bc.png",
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/figures/partial_relationship_unemployment.png",
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/outputs/figures/partial_relationship_gdp_pps.png"
+  ],
+  "embedded_data": [
+    "/Users/evanflament/Desktop/2026/Inf Projects/euTurnouts/data/processed/panel_master.parquet"
+  ]
+}

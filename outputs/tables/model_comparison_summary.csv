@@ -1,0 +1,4 @@
+model,formula,n_obs,r_squared,adj_r_squared,aic,bic,two_way_cluster_status
+Model A,turnout ~ unemp_rate + gdp_pc_pps + tertiary_share + pop_density + share_65plus + C(region_id) + C(election_year),72,0.9592415231981024,0.9370901771101146,442.6737197002957,501.86703879471315,not_attempted
+Model B,turnout ~ unemp_rate + gdp_pc_pps + tertiary_share + pop_density + share_65plus + C(region_id) + C(country_election),72,0.9946707743348064,0.9912005808784013,302.19275171506524,368.2160691665308,available
+Model C,turnout ~ z_unemp_rate + z_gdp_pc_pps + z_tertiary_share + z_pop_density + z_share_65plus + C(region_id) + C(country_election),72,0.9946707743348063,0.9912005808784011,302.19275171506536,368.21606916653093,available
